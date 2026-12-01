@@ -1,0 +1,22 @@
+# schema snapshot archive/1069 (releases since 1069_2026_09_15T19_00_00)
+Run at 2026-11-27 15:05:38.849826 | {'gene': 'OXTR', 'mgi_id': 'MGI:109147', 'release': '1076_2026_09_18T10_08_01', 'out': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261127.json')}
+gnomAD: {'dataset': 'gnomAD v4 (exomes + genomes)', 'constraint': {'pli': 4.930016810171253e-06, 'oe_lof': 0.7960133431866002, 'oe_lof_lower': 0.5553094490301814, 'oe_lof_upper': 1.1680129868891482, 'obs_lof': 19, 'exp_lof': 23.868946623355846}, 'n_hc_plof_variants': 85, 'plof_allele_count': 237, 'plof_homozygotes': 0, 'approx_n_individuals': 807085}
+OMIM: [{'mim': '167055', 'title': 'OXYTOCIN RECEPTOR; OXTR', 'url': 'https://omim.org/entry/167055'}]
+MGI MGI:109147: 16 phenotype terms
+                               source  max_af  n_tests  max_allele_count  max_af_obs   max_n  best_mlog10p                                     best_trait
+       UKB WES 450k LoF Burden PheWAS 0.01000     3209              97.0    0.000777  417926      3.787637             Heel quantitative ultrasound index
+           All of Us Research Program 0.01000     2621               NaN    0.000269  406774      2.829679            Separation of muscle (nontraumatic)
+           All of Us Research Program 0.00100     2570               NaN         NaN  176574      2.829679            Separation of muscle (nontraumatic)
+                       Genes & Health 0.00100     2034               NaN         NaN   44026      3.106070                 Aortic aneurysm and dissection
+           All of Us Research Program 0.00010     1685               NaN         NaN  176574      2.829679            Separation of muscle (nontraumatic)
+                                BRaVa 0.00100      828               NaN         NaN 1203437      2.081300                                   Urolithiasis
+                                BRaVa 0.00010      780               NaN         NaN 1203437      2.175409 Excessive, frequent and irregular menstruation
+                       Genes & Health 0.00010      678               NaN         NaN   44026      3.104150                 Aortic aneurysm and dissection
+                       Genes & Health 0.01000      678               NaN         NaN   44026      3.104150                 Aortic aneurysm and dissection
+          UK Biobank + Genes & Health 0.01000      450               NaN         NaN  461952      4.564248                 Phlebitis and thrombophlebitis
+UKB WES 450k LoF Burden Bespoke - CRM 0.01000      104               NaN    0.000236  486376      1.872040                                  AST/ALT ratio
+                           UK Biobank 0.01000      100               NaN    0.000116  484418      2.521145                         Atrioventricular block
+                           UK Biobank 0.00100       74               NaN    0.000100  483589      1.662820                      Primary Biliary Cirrhosis
+                           UK Biobank 0.00001       74               NaN    0.000029  483589      2.495665                      Primary Biliary Cirrhosis
+      UKB WES 450k LoF Burden Bespoke 0.01000       46              97.0    0.000121  452924      1.371764                                        Dyspnea
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261127.json

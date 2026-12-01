@@ -1,0 +1,66 @@
++ GENE=GCGR
++++ dirname 01_eqtl_landscape_donut.sh
+++ cd .
+++ pwd
++ CODE_DIR=/data/scratch/user/isaac/repos/safety_eqtl_landscape
++ PROFILE_BASE=/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow
++ BACKGROUND=/data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv
++ DATA_DIR=/data/scratch/user/isaac/sbox/eqtl_landscape
++ SIF=/data/singularity/workshop/workshop-v0.31.1.sif
++ umask 002
++ mkdir -p /data/scratch/user/isaac/sbox/eqtl_landscape/GCGR /data/scratch/user/isaac/sbox/eqtl_landscape/logs
+++ hostname
++ echo 'Host: pathfinder  Job: interactive'
+Host: pathfinder  Job: interactive
+++ git -C /data/scratch/user/isaac/repos/safety_eqtl_landscape describe --always --dirty
+++ echo 'not committed'
++ echo 'Code ref: not committed'
+Code ref: not committed
++ grep -E 'image\.(version|revision)'
++ singularity inspect --labels /data/singularity/workshop/workshop-v0.31.1.sif
+org.opencontainers.image.revision: 498b1a49a7c1a2a03c2c838683beb3d60247aff1
+org.opencontainers.image.version: v0.31.1
++ EXTRA=()
++ [[ -n 839 ]]
++ EXTRA+=(--n-total-eqtl-datasets "${N_TOTAL_EQTL_DATASETS}")
++ singularity exec --bind /data/scratch /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/eqtl_landscape_donut.py --profile-dir /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GCGR --background /data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv --out-dir /data/scratch/user/isaac/sbox/eqtl_landscape/GCGR --n-total-eqtl-datasets 839
+Run at 2026-11-30 10:26:56.656085 | python 3.14.10
+Arguments: {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GCGR'), 'background': PosixPath('/data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv'), 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/eqtl_landscape/GCGR'), 'n_total_eqtl_datasets': 839, 'focus_category': None, 'gw_threshold': 7.301029995663981, 'date': '20261130'}
+Selected QTL analyses in profile: 23
+QTL types: {'eQTL': 23}
+Gene GCGR (ENSG00000215644) | window chr17:79262008-80271889 | profile DAL release 1076_2026_09_18T10_08_01
+eQTL analyses: 23 | distinct eQTL datasets: 23
+       tissue_category  n_datasets       pct
+               Adipose           9 39.130435
+             Digestive           4 17.391304
+        Blood & Immune           3 13.043478
+                  Skin           2  8.695652
+Brain & Nervous System           1  4.347826
+        Cardiovascular           1  4.347826
+                   Eye           1  4.347826
+           Respiratory           1  4.347826
+               Urinary           1  4.347826
+Background: 19373 genes, 210220 gene x tissue rows
+              category  gene_in  gene_out  other_in  other_out  odds_ratio  p_value  bonferroni_threshold  significant
+        Blood & Immune        3        25    987842    1323485    0.160773 0.000388              0.005556         True
+               Adipose        9        19    202070    2109257    4.944434 0.000440              0.005556         True
+           Respiratory        2        26     15973    2295354   11.054009 0.016027              0.005556        False
+                  Skin        2        26     28198    2283129    6.228290 0.045628              0.005556        False
+                   Eye        1        27     11023    2300304    7.728971 0.125293              0.005556        False
+             Digestive        5        23    231161    2080166    1.956256 0.194480              0.005556        False
+        Cardiovascular        1        27     35459    2275868    2.377151 0.351373              0.005556        False
+               Urinary        1        27     37495    2273832    2.246059 0.367426              0.005556        False
+Brain & Nervous System        4        24    527706    1783621    0.563325 0.370250              0.005556        False
+Headline category: {'category': 'Adipose', 'gene_in': 9, 'gene_out': 19, 'other_in': 202070, 'other_out': 2109257, 'odds_ratio': 4.944433794438092, 'p_value': 0.00044030640690067305, 'bonferroni_threshold': 0.005555555555555556, 'significant': True}
+
+We identified 23 distinct eQTL datasets with a cis-regulatory signal regulating GCGR transcript levels (±500Kb of GCGR; -log10P > 5), corresponding to 2.7% of all eQTL datasets. Of the 23 eQTLs, 70% (n = 16) are genome-wide significant.
+
+GCGR eQTL signals are predominantly detected in Adipose (39.1%) and Digestive related tissue types (17.4%).
+
+Compared to all coding genes, GCGR eQTL signals show an enrichment in eQTLs from Adipose tissues (OR = 4.94; P_Fisher's = 4.40x10^-4).
+
+[CHECK vs HPA: is GCGR expression enriched in Adipose? If yes: "consistent with GCGR's enhanced expression in Adipose tissue (HPA)". If its top-expressing tissues have few eQTL datasets, say that absent eQTLs there reflect limited eQTL data, not absent regulation.]
+
+**We detect 23 GCGR eQTLs in the Genomics database, which show enrichment for regulatory variants from Adipose tissue.**
+
+Outputs written to /data/scratch/user/isaac/sbox/eqtl_landscape/GCGR with prefix gcgr_eqtl_landscape_20261130_

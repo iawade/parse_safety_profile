@@ -1,0 +1,8 @@
+# Code only: outputs go to DATA_DIR (set per run), never into the repo
+*.png
+*.pdf
+*.tsv
+*.pptx
+*.json
+*.parquet
+__pycache__/

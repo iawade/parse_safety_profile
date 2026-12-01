@@ -1,0 +1,68 @@
++ GENE=GIPR
++++ dirname 01_eqtl_landscape_donut.sh
+++ cd .
+++ pwd
++ CODE_DIR=/data/scratch/user/isaac/repos/safety_eqtl_landscape
++ PROFILE_BASE=/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow
++ BACKGROUND=/data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv
++ DATA_DIR=/data/scratch/user/isaac/sbox/eqtl_landscape
++ SIF=/data/singularity/workshop/workshop-v0.31.1.sif
++ umask 002
++ mkdir -p /data/scratch/user/isaac/sbox/eqtl_landscape/GIPR /data/scratch/user/isaac/sbox/eqtl_landscape/logs
+++ hostname
++ echo 'Host: pathfinder  Job: interactive'
+Host: pathfinder  Job: interactive
+++ git -C /data/scratch/user/isaac/repos/safety_eqtl_landscape describe --always --dirty
+++ echo 'not committed'
++ echo 'Code ref: not committed'
+Code ref: not committed
++ grep -E 'image\.(version|revision)'
++ singularity inspect --labels /data/singularity/workshop/workshop-v0.31.1.sif
+org.opencontainers.image.revision: 498b1a49a7c1a2a03c2c838683beb3d60247aff1
+org.opencontainers.image.version: v0.31.1
++ EXTRA=()
++ [[ -n 839 ]]
++ EXTRA+=(--n-total-eqtl-datasets "${N_TOTAL_EQTL_DATASETS}")
++ singularity exec --bind /data/scratch /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/eqtl_landscape_donut.py --profile-dir /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GIPR --background /data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv --out-dir /data/scratch/user/isaac/sbox/eqtl_landscape/GIPR --n-total-eqtl-datasets 839
+Run at 2026-11-30 10:27:04.127876 | python 3.14.10
+Arguments: {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GIPR'), 'background': PosixPath('/data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/GlobalLandscapeSummary.GeneSummary.TissueCounts.tsv'), 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/eqtl_landscape/GIPR'), 'n_total_eqtl_datasets': 839, 'focus_category': None, 'gw_threshold': 7.301029995663981, 'date': '20261130'}
+Selected QTL analyses in profile: 83
+QTL types: {'eQTL': 83}
+Gene GIPR (ENSG00000010310) | window chr19:45671502-46686982 | profile DAL release 1076_2026_09_18T10_08_01
+eQTL analyses: 83 | distinct eQTL datasets: 83
+       tissue_category  n_datasets       pct
+        Blood & Immune          26 31.325301
+Brain & Nervous System          26 31.325301
+               Adipose          11 13.253012
+             Digestive           9 10.843373
+                  Skin           3  3.614458
+               Urinary           3  3.614458
+                   Eye           2  2.409639
+             Stem cell           2  2.409639
+          Reproductive           1  1.204819
+Background: 19373 genes, 210220 gene x tissue rows
+              category  gene_in  gene_out  other_in  other_out  odds_ratio  p_value  bonferroni_threshold  significant
+        Blood & Immune       26        72    987819    1323438    0.483801 0.001027              0.004545         True
+Brain & Nervous System       35        63    527675    1783582    1.877820 0.003673              0.004545         True
+                   Eye        2        96     11022    2300235    4.347810 0.080109              0.004545        False
+               Adipose       12        86    202067    2109190    1.456475 0.210181              0.004545        False
+               Urinary        3        95     37493    2273764    1.915106 0.213133              0.004545        False
+                  Skin        2        96     28198    2283059    1.686777 0.336238              0.004545        False
+             Stem cell        1        97     17907    2293350    1.320310 0.533390              0.004545        False
+                 Other        4        94     67858    2243399    1.406817 0.538595              0.004545        False
+             Digestive       11        87    231155    2080102    1.137771 0.615245              0.004545        False
+     Bone & Connective        1        97     26061    2285196    0.903984 1.000000              0.004545        False
+          Reproductive        1        97     28458    2282799    0.826973 1.000000              0.004545        False
+Headline category: {'category': 'Brain & Nervous System', 'gene_in': 35, 'gene_out': 63, 'other_in': 527675, 'other_out': 1783582, 'odds_ratio': 1.8778204176602813, 'p_value': 0.003672851206187379, 'bonferroni_threshold': 0.004545454545454546, 'significant': True}
+
+We identified 83 distinct eQTL datasets with a cis-regulatory signal regulating GIPR transcript levels (±500Kb of GIPR; -log10P > 5), corresponding to 9.9% of all eQTL datasets. Of the 83 eQTLs, 59% (n = 49) are genome-wide significant.
+
+GIPR eQTL signals are predominantly detected in Blood & Immune (31.3%) and Brain & Nervous System related tissue types (31.3%).
+
+Compared to all coding genes, GIPR eQTL signals show an enrichment in eQTLs from Brain & Nervous System tissues (OR = 1.88; P_Fisher's = 3.67x10^-3).
+
+[CHECK vs HPA: is GIPR expression enriched in Brain & Nervous System? If yes: "consistent with GIPR's enhanced expression in Brain & Nervous System tissue (HPA)". If its top-expressing tissues have few eQTL datasets, say that absent eQTLs there reflect limited eQTL data, not absent regulation.]
+
+**We detect 83 GIPR eQTLs in the Genomics database, which show enrichment for regulatory variants from Brain & Nervous System tissue.**
+
+Outputs written to /data/scratch/user/isaac/sbox/eqtl_landscape/GIPR with prefix gipr_eqtl_landscape_20261130_

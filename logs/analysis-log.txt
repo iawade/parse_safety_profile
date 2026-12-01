@@ -1,0 +1,29 @@
+[2026-11-26 17:00] PLAN: Rebuild the "Landscape of <GENE> eQTLs" slide (donut + text) from safety profiles; reusable for any gene.
+[2026-11-26 17:05] DATA: eQTL list = safety profile 01_coloc_cluster/selected_analysis_ids.json (+ munge_results/<id>/metadata.json); OXTR profile DAL release 1076_2026_09_18T10_08_01.
+[2026-11-26 17:08] DATA: Background for Fisher's = global eQTL landscape TissueCounts (all protein-coding genes, DAL release 1189_2026_11_11T19_00_00), /data/scratch/project/bi/bi-cgas-sting/eQTL_survey/Chunks/.
+[2026-11-26 17:10] DECISION: Donut counts distinct eQTL datasets (profile); Fisher counts unique signals (background) - both rows of the 2x2 from the same table so units match.
+[2026-11-26 17:10] CHECK: KCNT1 on current background gives OR 6.45 (slide: 4.53) - slide used an older release / different unit; numbers not expected to match old slides exactly.
+[2026-11-26 17:15] CODE: eqtl_landscape_donut.py + 01_eqtl_landscape_donut.sh; tissue category rules written in-repo (self-contained).
+[2026-11-26 17:20] RESULTS OXTR: 93 eQTL datasets (64 GW-sig); Brain & Nervous 57.0%, Blood & Immune 14.0%; Brain enrichment OR 5.14, P 1.06e-18.
+[2026-11-27 11:10] DATA: DAL 1076: 839 distinct eQTL datasets -> OXTR 93/839 = 11.1%.
+[2026-11-27 11:10] DATA: OXTR female-tissue eQTLs in DAL 1076 (GTEx ovary n=192, uterus n=152, breast n=511, vagina n=170; RWH endometrium n=206): analyses exist but no signal (no tophits) -> absence is lack of detectable eQTL, not missing data.
+[2026-11-27 11:10] NOTE: release 1076 signal flavour is 'tophits_dataset-configured-imputation_ld_r' (not 'TopHits').
+[2026-11-27 11:25] PLAN: Editable ribbon ("perturbation profile") slide from safety profile, as .pptx for Google Slides.
+[2026-11-27 11:25] CHECK: telsprompter has colouringbook::make_ribbon_plot (R, static ggplot image only; no proximity/pLoF boxes) -> built from scratch with python-pptx.
+[2026-11-27 11:25] ENV: python-pptx 1.0.2 (+lxml 6.1.3) installed into /data/scratch/user/isaac/sbox/pylib (not in Workshop v0.31.1); no LibreOffice on cluster, so slide not rendered here.
+[2026-11-27 11:25] DATA OXTR: decreased 16, increased 20, inconsistent 2 (07_report); proximity 44 (GW-sig traits in window not colocalising); pLoF 0, missense 0.
+[2026-11-27 13:20] DATA OXTR VSAS (DAL 1076, MANE transcript, no p filter): 15,931 pLoF burden tests, best P 2.7e-5 (phlebitis), 0 at P<1e-5; ~null-like (expected min P ~6e-5 for 16k tests; synonymous tests reach similar P).
+[2026-11-27 13:20] SLIDE: ribbon now KO / het LoF / reduced expr / WT / increased expr; LoF boxes bottom-left; VSAS summary from sql/vsas_summary.sql.
+[2026-11-27 13:40] SLIDE: simplified to report concerns only (reduced expr ↑ trait 20 / inconsistent 2 / increased expr ↑ trait 16); LoF/missense/proximity boxes removed (null for OXTR). Direction mapping verified vs 02d direction_of_effect (42/42, 31/31).
+[2026-11-27 15:15] SLIDE: perturbation profile in team template (perturbation_profile_pptx.py; 03_perturbation_profile.sh), hypothesis = agonism.
+[2026-11-27 15:15] DATA OXTR LoF: gnomAD v4 pLI 0.00, LOEUF 1.17, 85 HC pLoF variants / 237 alleles / 0 homozygotes (~807k); OMIM *167055 no phenotype; MGI:109147 16 terms; DAL VSAS 15,931 pLoF tests, best P 2.7e-5; UKB 450k ~97 pLoF alleles.
+[2026-11-27 15:15] LIT: PMIDs verified via PubMed E-utils: 18520999, 36281647, 31843930, 38815173, 25865294, 39118203. Genebass unreachable from cluster; AZ PheWAS / BRaVa browser not queried (JS apps).
+[2026-11-30] DONUT: run for GCGR, GIPR (DAL 1076, 839 eQTL datasets) and GLP1R (DAL 1200, 898 eQTL datasets); OXTR rerun.
+[2026-11-30] CHANGE: Fisher now tests every category (Bonferroni), headline = most significant enriched category excl. "Other" (top category was depleted for GIPR/GLP1R). CVPC -> Stem cell. Digestive colour changed (clashed with Brain).
+[2026-11-30] RESULTS: GCGR 23 datasets, Adipose OR 4.94 P 4.4e-4; GIPR 83, Brain OR 1.88 P 3.7e-3 (just passes Bonferroni); GLP1R 36, best Cardiovascular OR 4.84 P 0.011 (nominal only).
+[2026-11-30] SLIDE GCGR perturbation profile (MGI:99572); literature PMIDs verified: 12552113, 19657311, 40854221, 34801547.
+[2026-11-30] FIX: OMIM now via NCBI Gene->OMIM links (text search missed GCGR Mahvash disease #619290); homozygote text conditional (GCGR has 1 in gnomAD v4); pQTL line uses gene + profile pQTL count; 'Unknown' (missense-only) concerns handled; VSAS P<1e-5 hits listed in het column; human LoF literature uses column=ko_human only.
+[2026-11-30] AUDIT: all report concerns placed (OXTR 38, GCGR 19, GIPR 425, GLP1R 101). GIPR MTC failed; GIPR/GLP1R have missense-only (87/19) and VSAS concerns. Methods: sbox/ribbon_plot/perturbation_profile_methods_20261130.md
+[2026-11-30] BUG FIX: genome-wide '*' used notes.startswith('suggestive only'); notes often prefix S2G info -> 25/38 OXTR, 11/19 GCGR traits wrongly starred. Fixed (substring test); slides rebuilt.
+[2026-12-01] CHANGE: slides no longer colour follow-up traits blue (manual judgement); key line kept.
+[2026-12-01] PORTABILITY: runners accept any profile path (or gene + PROFILE_BASE); DATA_DIR required; python-pptx via 00_setup_python_pptx.sh (PPTX_LIB, default ~/.local/share/pptx-pylib); dalq/logo auto-found in the user's telsprompter install; no user-specific paths. Tested end to end (GLP1R path, GIPR gene+base, error cases).

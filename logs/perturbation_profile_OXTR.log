@@ -1,0 +1,4 @@
+Run at 2026-11-27 15:08:17.462407 | {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR'), 'lof_evidence': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261127.json'), 'literature': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_literature.tsv'), 'hypothesis': 'up', 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR'), 'items': None, 'date': '20261127'}
+Report concerns: 38 | concern datasets: 90 | scuba follow-ups: 32
+Items: {('increased_up', False): 16, ('reduced_up', False): 20, ('reduced_up', True): 2}
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_perturbation_profile_20261127.pptx

@@ -1,0 +1,30 @@
++ GENE=OXTR
++++ dirname 02_ribbon_plot_pptx.sh
+++ cd .
+++ pwd
++ CODE_DIR=/data/scratch/user/isaac/repos/safety_eqtl_landscape
++ PROFILE_BASE=/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow
++ DATA_DIR=/data/scratch/user/isaac/sbox/ribbon_plot
++ PPTX_LIB=/data/scratch/user/isaac/sbox/pylib
++ LOGO=/home/isaac/.claude/plugins/cache/genomics/genomics-telsprompter/0.4.0/skills/presentation-generator/templates/helix-icon-light.png
++ SIF=/data/singularity/workshop/workshop-v0.31.1.sif
++ umask 002
++ mkdir -p /data/scratch/user/isaac/sbox/ribbon_plot/OXTR
+++ hostname
+++ git -C /data/scratch/user/isaac/repos/safety_eqtl_landscape describe --always --dirty
+++ echo 'not committed'
++ echo 'Host: pathfinder  Code ref: not committed'
+Host: pathfinder  Code ref: not committed
++ grep -E 'image\.version'
++ singularity inspect --labels /data/singularity/workshop/workshop-v0.31.1.sif
+org.opencontainers.image.version: v0.31.1
++ EXTRA=()
++ [[ -n '' ]]
++ [[ -f /home/isaac/.claude/plugins/cache/genomics/genomics-telsprompter/0.4.0/skills/presentation-generator/templates/helix-icon-light.png ]]
++ EXTRA+=(--logo "${LOGO}")
++ PYTHONPATH=/data/scratch/user/isaac/sbox/pylib
++ singularity exec --bind /data/scratch --bind /home/isaac /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/ribbon_plot_pptx.py --profile-dir /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR --out-dir /data/scratch/user/isaac/sbox/ribbon_plot/OXTR --logo /home/isaac/.claude/plugins/cache/genomics/genomics-telsprompter/0.4.0/skills/presentation-generator/templates/helix-icon-light.png
+Run at 2026-11-30 16:55:33.394737 | args: {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR'), 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR'), 'items': None, 'logo': PosixPath('/home/isaac/.claude/plugins/cache/genomics/genomics-telsprompter/0.4.0/skills/presentation-generator/templates/helix-icon-light.png'), 'date': '20261130'}
+Report concerns: 38 | concern datasets: 90 | scuba follow-ups: 32
+Items drawn per box: {'reduced_up': 22, 'increased_up': 16}
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_ribbon_plot_20261130.pptx and oxtr_ribbon_plot_20261130_items.tsv (edit 'show' to filter)

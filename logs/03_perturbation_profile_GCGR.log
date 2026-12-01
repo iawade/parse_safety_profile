@@ -1,0 +1,61 @@
++ GENE=GCGR
++++ dirname 03_perturbation_profile.sh
+++ cd .
+++ pwd
++ CODE_DIR=/data/scratch/user/isaac/repos/safety_eqtl_landscape
++ PROFILE_BASE=/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow
++ DATA_DIR=/data/scratch/user/isaac/sbox/ribbon_plot
++ PPTX_LIB=/data/scratch/user/isaac/sbox/pylib
++ HYPOTHESIS=up
++ SIF=/data/singularity/workshop/workshop-v0.31.1.sif
++ OUT=/data/scratch/user/isaac/sbox/ribbon_plot/GCGR
+++ date +%Y%m%d
++ DATE=20261201
++ gene_lc=gcgr
++ umask 002
++ mkdir -p /data/scratch/user/isaac/sbox/ribbon_plot/GCGR
+++ hostname
+++ git -C /data/scratch/user/isaac/repos/safety_eqtl_landscape describe --always --dirty
+++ echo 'not committed'
++ echo 'Host: pathfinder  Code ref: not committed'
+Host: pathfinder  Code ref: not committed
+++ grep -oE '"dal_release": *"[^"]+"' /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GCGR/.stage/options.json
+++ cut '-d"' -f4
++ RELEASE=1076_2026_09_18T10_08_01
++ LOF_JSON=/data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json
++ LIT=/data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_literature.tsv
++ [[ -f /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_literature.tsv ]]
++ set +x
++ singularity exec -B /data:/data -B /home/isaac:/home/isaac /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/fetch_lof_evidence.py --gene GCGR --mgi-id MGI:99572 --release 1076_2026_09_18T10_08_01 --out /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json
+# schema snapshot archive/1069 (releases since 1069_2026_09_15T19_00_00)
+Run at 2026-12-01 09:56:38.530005 | {'gene': 'GCGR', 'mgi_id': 'MGI:99572', 'release': '1076_2026_09_18T10_08_01', 'out': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json')}
+gnomAD: {'dataset': 'gnomAD v4 (exomes + genomes)', 'constraint': {'pli': 1.0356316715213441e-10, 'oe_lof': 0.7308166086030284, 'oe_lof_lower': 0.5692906433907151, 'oe_lof_upper': 0.9482331258420424, 'obs_lof': 41, 'exp_lof': 56.101625930987495}, 'n_hc_plof_variants': 151, 'plof_allele_count': 556, 'plof_homozygotes': 1, 'approx_n_individuals': 772208}
+OMIM: [{'mim': '138033', 'title': 'GLUCAGON RECEPTOR; GCGR', 'is_gene_entry': True, 'url': 'https://omim.org/entry/138033'}, {'mim': '619290', 'title': 'MAHVASH DISEASE; MVAH', 'is_gene_entry': False, 'url': 'https://omim.org/entry/619290'}]
+MGI MGI:99572: 68 phenotype terms
+                               source  max_af  n_tests  max_allele_count  max_af_obs   max_n  best_mlog10p  n_p_lt_1e5                                        best_trait
+           All of Us Research Program 0.01000     3760               NaN    0.000618  406774      4.196154           0                                  Phobic disorders
+           All of Us Research Program 0.00100     3680               NaN         NaN  176580      4.196154           0                                  Phobic disorders
+           All of Us Research Program 0.00010     3323               NaN         NaN  176580      4.013986           0                                     Mood disorder
+       UKB WES 450k LoF Burden PheWAS 0.01000     3227             223.0    0.000662  417926      3.151648           0 Volume of grey matter in superior parietal lobule
+                       Genes & Health 0.00100     2184               NaN         NaN   44026      2.924800           0                              Vitamin B Deficiency
+                                BRaVa 0.00100      825               NaN         NaN 1203437      3.736605           0                                            Height
+                                BRaVa 0.00010      789               NaN         NaN 1203437      3.459540           0                                            Height
+                       Genes & Health 0.01000      728               NaN         NaN   44026      2.918520           0                              Vitamin B Deficiency
+                       Genes & Health 0.00010      720               NaN         NaN   44026      2.918520           0                              Vitamin B Deficiency
+          UK Biobank + Genes & Health 0.01000      446               NaN         NaN  461952      3.871276           0                          Type 2 diabetes mellitus
+UKB WES 450k LoF Burden Bespoke - CRM 0.01000      104               NaN    0.000295  486376      2.316170           0                                     Renal failure
+                           UK Biobank 0.01000      101               NaN    0.000320  484418      1.803106           0                              Rheumatoid Arthritis
+                           UK Biobank 0.00100       74               NaN    0.000088  483589      1.803106           0                              Rheumatoid Arthritis
+                           UK Biobank 0.00001       74               NaN    0.000006  483589      1.974899           0                          Type 1 diabetes mellitus
+      UKB WES 450k LoF Burden Bespoke 0.01000       46             223.0    0.000314  452924      3.354293           0                                            Height
+pLoF burden hits at P < 1e-5: 0
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json
++ EXTRA=()
++ [[ -n '' ]]
++ PYTHONPATH=/data/scratch/user/isaac/sbox/pylib
++ singularity exec --bind /data/scratch /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/perturbation_profile_pptx.py --profile-dir /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GCGR --lof-evidence /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json --literature /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_literature.tsv --hypothesis up --out-dir /data/scratch/user/isaac/sbox/ribbon_plot/GCGR
+Run at 2026-12-01 09:56:50.596340 | {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/GCGR'), 'lof_evidence': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_lof_evidence_20261201.json'), 'literature': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_literature.tsv'), 'hypothesis': 'up', 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/GCGR'), 'items': None, 'date': '20261201'}
+Report concerns: 19 | concern datasets: 33 | scuba follow-ups: 12
+pQTL analyses with a signal in the window: 0
+Items: {('increased_up', False): 6, ('increased_up', True): 1, ('reduced_up', False): 12}
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/GCGR/gcgr_perturbation_profile_20261201.pptx

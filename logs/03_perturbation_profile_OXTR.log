@@ -1,0 +1,61 @@
++ GENE=OXTR
++++ dirname 03_perturbation_profile.sh
+++ cd .
+++ pwd
++ CODE_DIR=/data/scratch/user/isaac/repos/safety_eqtl_landscape
++ PROFILE_BASE=/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow
++ DATA_DIR=/data/scratch/user/isaac/sbox/ribbon_plot
++ PPTX_LIB=/data/scratch/user/isaac/sbox/pylib
++ HYPOTHESIS=up
++ SIF=/data/singularity/workshop/workshop-v0.31.1.sif
++ OUT=/data/scratch/user/isaac/sbox/ribbon_plot/OXTR
+++ date +%Y%m%d
++ DATE=20261201
++ gene_lc=oxtr
++ umask 002
++ mkdir -p /data/scratch/user/isaac/sbox/ribbon_plot/OXTR
+++ hostname
+++ git -C /data/scratch/user/isaac/repos/safety_eqtl_landscape describe --always --dirty
+++ echo 'not committed'
++ echo 'Host: pathfinder  Code ref: not committed'
+Host: pathfinder  Code ref: not committed
+++ grep -oE '"dal_release": *"[^"]+"' /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR/.stage/options.json
+++ cut '-d"' -f4
++ RELEASE=1076_2026_09_18T10_08_01
++ LOF_JSON=/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json
++ LIT=/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_literature.tsv
++ [[ -f /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_literature.tsv ]]
++ set +x
++ singularity exec -B /data:/data -B /home/isaac:/home/isaac /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/fetch_lof_evidence.py --gene OXTR --mgi-id MGI:109147 --release 1076_2026_09_18T10_08_01 --out /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json
+# schema snapshot archive/1069 (releases since 1069_2026_09_15T19_00_00)
+Run at 2026-12-01 09:56:52.144248 | {'gene': 'OXTR', 'mgi_id': 'MGI:109147', 'release': '1076_2026_09_18T10_08_01', 'out': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json')}
+gnomAD: {'dataset': 'gnomAD v4 (exomes + genomes)', 'constraint': {'pli': 4.930016810171253e-06, 'oe_lof': 0.7960133431866002, 'oe_lof_lower': 0.5553094490301814, 'oe_lof_upper': 1.1680129868891482, 'obs_lof': 19, 'exp_lof': 23.868946623355846}, 'n_hc_plof_variants': 85, 'plof_allele_count': 237, 'plof_homozygotes': 0, 'approx_n_individuals': 807085}
+OMIM: [{'mim': '167055', 'title': 'OXYTOCIN RECEPTOR; OXTR', 'is_gene_entry': True, 'url': 'https://omim.org/entry/167055'}]
+MGI MGI:109147: 16 phenotype terms
+                               source  max_af  n_tests  max_allele_count  max_af_obs   max_n  best_mlog10p  n_p_lt_1e5                                     best_trait
+       UKB WES 450k LoF Burden PheWAS 0.01000     3209              97.0    0.000777  417926      3.787637           0             Heel quantitative ultrasound index
+           All of Us Research Program 0.01000     2621               NaN    0.000269  406774      2.829679           0            Separation of muscle (nontraumatic)
+           All of Us Research Program 0.00100     2570               NaN         NaN  176574      2.829679           0            Separation of muscle (nontraumatic)
+                       Genes & Health 0.00100     2034               NaN         NaN   44026      3.106070           0                 Aortic aneurysm and dissection
+           All of Us Research Program 0.00010     1685               NaN         NaN  176574      2.829679           0            Separation of muscle (nontraumatic)
+                                BRaVa 0.00100      828               NaN         NaN 1203437      2.081300           0                                   Urolithiasis
+                                BRaVa 0.00010      780               NaN         NaN 1203437      2.175409           0 Excessive, frequent and irregular menstruation
+                       Genes & Health 0.00010      678               NaN         NaN   44026      3.104150           0                 Aortic aneurysm and dissection
+                       Genes & Health 0.01000      678               NaN         NaN   44026      3.104150           0                 Aortic aneurysm and dissection
+          UK Biobank + Genes & Health 0.01000      450               NaN         NaN  461952      4.564248           0                 Phlebitis and thrombophlebitis
+UKB WES 450k LoF Burden Bespoke - CRM 0.01000      104               NaN    0.000236  486376      1.872040           0                                  AST/ALT ratio
+                           UK Biobank 0.01000      100               NaN    0.000116  484418      2.521145           0                         Atrioventricular block
+                           UK Biobank 0.00100       74               NaN    0.000100  483589      1.662820           0                      Primary Biliary Cirrhosis
+                           UK Biobank 0.00001       74               NaN    0.000029  483589      2.495665           0                      Primary Biliary Cirrhosis
+      UKB WES 450k LoF Burden Bespoke 0.01000       46              97.0    0.000121  452924      1.371764           0                                        Dyspnea
+pLoF burden hits at P < 1e-5: 0
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json
++ EXTRA=()
++ [[ -n '' ]]
++ PYTHONPATH=/data/scratch/user/isaac/sbox/pylib
++ singularity exec --bind /data/scratch /data/singularity/workshop/workshop-v0.31.1.sif python /data/scratch/user/isaac/repos/safety_eqtl_landscape/perturbation_profile_pptx.py --profile-dir /data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR --lof-evidence /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json --literature /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_literature.tsv --hypothesis up --out-dir /data/scratch/user/isaac/sbox/ribbon_plot/OXTR
+Run at 2026-12-01 09:57:02.996309 | {'profile_dir': PosixPath('/data/scratch/project/bi/crm/crm_26/safety_profiles/safety_workflow/OXTR'), 'lof_evidence': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_lof_evidence_20261201.json'), 'literature': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_literature.tsv'), 'hypothesis': 'up', 'out_dir': PosixPath('/data/scratch/user/isaac/sbox/ribbon_plot/OXTR'), 'items': None, 'date': '20261201'}
+Report concerns: 38 | concern datasets: 90 | scuba follow-ups: 32
+pQTL analyses with a signal in the window: 0
+Items: {('increased_up', False): 16, ('reduced_up', False): 20, ('reduced_up', True): 2}
+Wrote /data/scratch/user/isaac/sbox/ribbon_plot/OXTR/oxtr_perturbation_profile_20261201.pptx
